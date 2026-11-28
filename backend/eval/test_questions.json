@@ -1,26 +1,26 @@
 [
   {
-    "question": "MongoDB được dùng để làm gì trong hệ thống?",
-    "expected_keywords": ["metadata", "lịch sử chat", "session", "memory"],
+    "question": "What is MongoDB used for in a system?",
+    "expected_keywords": ["metadata", "chat history", "session", "memory"],
     "expected_source_type": "txt"
   },
   {
-    "question": "Pinecone có vai trò gì trong dự án RAG?",
+    "question": "What role does Pinecone play in the RAG project??",
     "expected_keywords": ["vector", "embedding", "semantic search"],
     "expected_source_type": "txt"
   },
   {
-    "question": "Gemini Embedding API được dùng để làm gì?",
-    "expected_keywords": ["tạo vector", "tài liệu", "câu hỏi"],
+    "question": "What is the Gemini Embedding API used for?",
+    "expected_keywords": ["create vector", "documents", "questions"],
     "expected_source_type": "txt"
   },
   {
-    "question": "Groq được dùng ở bước nào?",
-    "expected_keywords": ["sinh câu trả lời", "generation", "context"],
+    "question": "What is Groq used for?",
+    "expected_keywords": ["generate answers", "generation", "context"],
     "expected_source_type": "txt"
   },
   {
-    "question": "FastAPI dùng để làm gì trong hệ thống?",
+    "question": "What is FastAPI used for in the system?",
     "expected_keywords": ["backend", "API"],
     "expected_source_type": "txt"
   }
