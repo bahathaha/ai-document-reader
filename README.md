@@ -185,7 +185,7 @@ Save chat messages in MongoDB
 ## Project Structure
 
 ```txt
-Smart-Document-Assistant-RAG/
+ai-document-reader/
 ├── backend/
 │   ├── app/
 │   │   ├── api/
