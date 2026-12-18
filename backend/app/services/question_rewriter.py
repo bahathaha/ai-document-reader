@@ -39,30 +39,29 @@ def rewrite_question(
         return question
 
     prompt = f"""
-Bạn là một bộ phận viết lại câu hỏi cho hệ thống RAG.
+You are a part that rewrites questions for the RAG system.
 
-Nhiệm vụ duy nhất:
-Viết lại Current question thành MỘT CÂU HỎI độc lập, rõ nghĩa, để dùng cho bước retrieval/search.
+The only task:
+Rewrite the current question into ONE independent, clear question to use for retrieval/search.
 
-Quy tắc bắt buộc:
-- Chỉ trả về đúng một câu hỏi.
-- Câu trả về phải là câu nghi vấn.
-- Không trả lời câu hỏi.
-- Không biến câu hỏi thành câu khẳng định.
-- Không thêm lời dẫn như "Câu hỏi đã viết lại là:".
-- Không giải thích.
-- Không dùng thông tin trong Chat history để trả lời.
-- Chỉ dùng Chat history để hiểu các đại từ hoặc cụm mơ hồ như "nó", "cái đó", "còn ... thì sao".
-- Nếu Current question đã rõ nghĩa, hãy giữ nguyên dạng câu hỏi.
+Mandatory rule:
+- Only return exactly one question.
+- The return sentence has to be a question.
+- Not answering the question.
+- Don't turn the question into a statement.
+- Don't add leading phrases like 'The rewritten question is:'.
+- No explanation.
+- Don't use information from chat history to answer.
+- Only use Chat history to understand pronouns or vague phrases like 'it', 'that', 'what about ...'.
+- If the current question is clear, keep the question as it is.
 
-Ví dụ đúng:
-Current question: Còn Pinecone thì sao?
-Standalone question: Pinecone được dùng để làm gì trong hệ thống Smart Document Assistant RAG?
+Correct example:
+Current question: What about Pinecone?
+Standalone question: What is Pinecone used for in the Smart Document Assistant RAG system?
 
-Ví dụ sai:
-Current question: Còn Pinecone thì sao?
-Standalone question: Pinecone được dùng để lưu vector embedding và semantic search.
-
+Wrong example:
+Current question: What about Pinecone?
+Standalone question: Pinecone is used to store vector embeddings and for semantic search.
 Chat history:
 {history_text}
 
@@ -114,11 +113,11 @@ def clean_rewritten_question(
     rewritten = rewritten.strip()
 
     prefixes_to_remove = [
-        "Câu hỏi đã viết lại là:",
-        "Câu hỏi đã được viết lại là:",
+        "The rewritten question is:",
+        "The question has been rewritten as:",
         "Standalone question:",
         "Rewritten question:",
-        "Câu hỏi:",
+        "Question:",
     ]
 
     for prefix in prefixes_to_remove:
@@ -132,19 +131,17 @@ def clean_rewritten_question(
     # Nếu output là câu khẳng định, nhiều khả năng model đã trả lời thay vì rewrite.
     question_markers = [
         "?",
-        " gì",
-        " nào",
-        " sao",
-        " như thế nào",
-        " làm sao",
-        " vì sao",
-        " tại sao",
-        " bao nhiêu",
-        " khi nào",
-        " ở đâu",
-        " ai",
-        " có phải",
-        " hay không",
+        " what",
+        " which",
+        " why",
+        " how",
+        " why",
+        " how much",
+        " when",
+        " where",
+        " who",
+        " is it",
+        " good or not",
     ]
 
     lower_rewritten = rewritten.lower()
@@ -152,7 +149,7 @@ def clean_rewritten_question(
     is_question = any(marker in lower_rewritten for marker in question_markers)
 
     if not is_question:
-        # fallback: giữ lại câu hỏi gốc nếu model trả lời sai nhiệm vụ
+        # fallback: keep the original question if the model answers the task incorrectly
         return original_question
 
     if not rewritten.endswith("?"):
