@@ -62,15 +62,15 @@ def generate_answer(
     history_text = build_history_text(chat_history)
 
     user_prompt = f"""
-Bạn là trợ lý hỏi đáp tài liệu trong dự án Smart Document Assistant RAG.
+You are a Q&A assistant for documents in the Smart Document Assistant RAG project.
 
-Nhiệm vụ:
-- Chỉ trả lời dựa trên phần Context được cung cấp.
-- Có thể dùng Chat history để hiểu câu hỏi nối tiếp của người dùng.
-- Nếu Context không có thông tin đủ để trả lời, hãy nói: "Mình chưa tìm thấy thông tin này trong tài liệu được cung cấp."
-- Trả lời bằng tiếng Việt.
-- Trả lời rõ ràng, ngắn gọn.
-- Cuối câu trả lời, thêm mục "Nguồn tham khảo" và ghi rõ Source number, Document ID, Page, Chunk index nếu có.
+Task:
+- Only answer based on the provided Context.
+- You can use Chat history to understand the user's follow-up questions.
+- If the context doesn't have enough information to answer, say: 'I haven't found this information in the provided documents'."
+- Answer in English.
+- Answer clearly and concisely.
+- At the end of the answer, add a 'References' section and specify the Source number, Document ID, Page, Chunk index if available.
 
 Chat history:
 {history_text}
@@ -78,7 +78,7 @@ Chat history:
 Context:
 {context_text}
 
-Câu hỏi của người dùng:
+User's question:
 {question}
 """.strip()
 
